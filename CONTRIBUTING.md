@@ -34,10 +34,10 @@ Thank you for taking the time to contribute. This document covers how to set up 
 
 The recommended development environment is Linux-based. macOS works fine too; Windows users may encounter path differences in some scripts.
 
-Bun is the primary runtime and package manager. The CI pipeline pins Bun at **1.2.23** to dodge a known SIGILL/segfault in the 1.3.x test runner — use the same version locally to avoid false failures:
+Bun is the primary runtime and package manager. Every CI workflow pins Bun at **1.5.0**; use the same version locally:
 
 ```bash
-curl -fsSL https://bun.sh/install | bash -s "bun-v1.2.23"
+curl -fsSL https://bun.sh/install | bash -s "bun-v1.5.0"
 ```
 
 Pre-commit hooks are set up via Husky and run automatically after `bun install`. They enforce formatting and run lint-staged before every commit.
