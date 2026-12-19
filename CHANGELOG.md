@@ -111,7 +111,7 @@
 - **Demo (`index.html`) loads a version with `equalize`.** The CDN import was
   pinned to the `ppu-ocv@3` range, which jsdelivr's edge cache could resolve to
   a pre-`equalize` 3.1.x build, causing `Operation "equalize" not found in
-registry`. Pinned to an exact version and updated the version badge.
+  registry`. Pinned to an exact version and updated the version badge.
 
 ## [3.2.1] — 2026-05-24
 
