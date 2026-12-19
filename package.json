@@ -52,12 +52,12 @@
     "build": "bun task build && bun task prepare-publish",
     "build:test": "bun task build && bun test",
     "build:publish": "bun task build && bun task report-size && bun task publish",
-    "type-check": "bunx tsgo --noEmit",
+    "type-check": "bun check",
     "test": "bun test --parallel=$(find tests -name '*.test.ts' | wc -l | tr -d ' ')",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "fmt": "oxfmt --check",
-    "fmt:fix": "oxfmt .",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --no-script --fix",
+    "fmt": "bun fmt --check",
+    "fmt:fix": "bun fmt --no-script .",
     "demo": "bunx -y serve -l 4567 .",
     "prepare": "husky"
   },
@@ -65,14 +65,10 @@
     "@shopify/react-native-skia": "^2.6.3",
     "@types/bun": "latest",
     "@types/uglify-js": "latest",
-    "@typescript/native-preview": "^7.0.0-dev.20260513.1",
     "canvas": "^3.2.3",
     "fast-check": "^4.8.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.0.4",
     "mitata": "latest",
-    "oxfmt": "^0.56.0",
-    "oxlint": "^1.63.0",
     "tsx": "latest",
     "typescript": "latest",
     "uglify-js": ">=2.4.24"
@@ -95,8 +91,5 @@
   },
   "trustedDependencies": [
     "@shopify/react-native-skia"
-  ],
-  "overrides": {
-    "tinypool": "2.1.2"
-  }
+  ]
 }

@@ -73,7 +73,7 @@ describe("canvas-mobile entry point — integration with CanvasProcessor", () =>
     const mockCanvas: CanvasLike = {
       width: w,
       height: h,
-      getContext: (_: "2d") => ({
+      getContext: () => ({
         canvas: {} as CanvasLike,
         getImageData: (_sx: number, _sy: number, _sw: number, _sh: number) => mockImageData,
         putImageData: (imageData: { data: Uint8ClampedArray }) => {

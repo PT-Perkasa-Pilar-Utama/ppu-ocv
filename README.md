@@ -454,7 +454,7 @@ bun install
 bun test           # run unit tests
 bun run fmt        # check formatting
 bun run lint       # check lint
-bun run type-check # tsgo --noEmit
+bun run type-check # bun check
 bun task build     # emit ./lib
 bun task bench     # micro-bench the operations registry
 ```

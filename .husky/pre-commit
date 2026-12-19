@@ -1,9 +1,10 @@
-# Run staged-file checks before committing via lint-staged. Formatting (oxfmt)
-# is scoped to the staged files only — see lint-staged.config.mjs — so a commit
-# never sweeps in unrelated files the way a repo-wide `oxfmt .` + `git add -u`
-# did. Bypassable with `git commit --no-verify`; CI is the ultimate guardrail.
+# Run checks before committing. Formatting (`bun fmt --staged`) is scoped to the
+# staged files only, so a commit never sweeps in unrelated files the way a
+# repo-wide `bun fmt` + `git add -u` did. It stops if a file has both staged and
+# unstaged changes. Lint and type-check run repo-wide (they only read).
+# Bypassable with `git commit --no-verify`; CI is the ultimate guardrail.
 #
-# Note: `bun run lint:fix` is intentionally NOT run. oxlint's auto-fix for
+# Note: `bun run lint:fix` is intentionally NOT run. The auto-fix for
 # `typescript/consistent-type-definitions` converts `interface X { ... }` to
 # `type X = { ... }` but leaves the closing brace bare instead of `};`,
 # producing invalid TypeScript. Until upstream fixes that, lint findings should
@@ -11,7 +12,11 @@
 
 set -e
 
-bunx lint-staged
+bun fmt --no-script --staged '**/*.{js,jsx,ts,tsx,mjs,cjs}'
+if ! git diff --cached --quiet --diff-filter=ACMR -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs'; then
+  bun run lint
+  bun run type-check
+fi
 
 # Keep package.json and jsr.json versions in lockstep — a mismatch means a
 # release bump touched one manifest but not the other (npm/jsr drift).
