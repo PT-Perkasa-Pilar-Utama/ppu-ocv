@@ -40,7 +40,7 @@ Bun is the primary runtime and package manager. Every CI workflow pins Bun at **
 curl -fsSL https://bun.sh/install | bash -s "bun-v1.5.0"
 ```
 
-Pre-commit hooks are set up via Husky and run automatically after `bun install`. They enforce formatting and run lint-staged before every commit.
+Pre-commit hooks are set up via Husky and run automatically after `bun install`. They format the staged files, then lint and type-check before every commit.
 
 ## Making Changes
 
@@ -112,7 +112,7 @@ All of the following must pass before a PR can be merged. CI enforces them autom
 ### File size
 
 No source or test file may exceed **300 lines of code** (blank lines and
-comments excluded). The `max-lines` oxlint rule enforces this as an error, so
+comments excluded). The `max-lines` lint rule enforces this as an error, so
 `bun run lint` fails on any file that crosses the cap. When a file grows past
 it, split the logic into focused modules: extract pure helpers into a sibling
 file (e.g. `deskew.ts` → `deskew-angles.ts`), or move a test file into a
